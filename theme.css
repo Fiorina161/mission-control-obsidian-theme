@@ -1,0 +1,405 @@
+/*
+ * Mission Control: a theme inspired by the Houston control room, circa 1970.
+ * Gray-green console enamel, black bezels, lit pushbuttons.
+ * Dark mode is the console CRT, light mode is the flight plan.
+ */
+
+/* ---------- Palette: flight plan (day shift) ---------- */
+
+.theme-light {
+  --mc-screen: #f3eedc;
+  --mc-screen-alt: #e9e3cd;
+  --mc-ink: #1d211f;
+  --mc-ink-muted: #47504b;
+  --mc-ink-faint: #6f766f;
+  --mc-head: #14332c;
+  --mc-link: #14548a;
+  --mc-select: #f1d48a;
+  --mc-scan: transparent;
+
+  --mc-enamel: #a9b7a9;
+  --mc-enamel-light: #c3cdbf;
+  --mc-enamel-dark: #8a9a8d;
+  --mc-shine: #dde4d8;
+  --mc-shade: #67766b;
+  --mc-bezel: #2a302d;
+
+  --accent-h: 162;
+  --accent-s: 55%;
+  --accent-l: 27%;
+
+  --color-red-rgb: 172, 42, 30;
+  --color-orange-rgb: 164, 80, 8;
+  --color-yellow-rgb: 128, 98, 0;
+  --color-green-rgb: 36, 112, 56;
+  --color-cyan-rgb: 14, 106, 112;
+  --color-blue-rgb: 28, 88, 140;
+  --color-purple-rgb: 106, 68, 146;
+  --color-pink-rgb: 164, 52, 100;
+}
+
+/* ---------- Palette: console CRT (night shift) ---------- */
+
+.theme-dark {
+  --mc-screen: #0a0f10;
+  --mc-screen-alt: #121a1b;
+  --mc-ink: #cfe3de;
+  --mc-ink-muted: #9bb3ae;
+  --mc-ink-faint: #6b827e;
+  --mc-head: #f4fffc;
+  --mc-link: #7fd3e6;
+  --mc-select: #2c5259;
+  --mc-scan: rgba(160, 220, 215, 0.025);
+
+  --mc-enamel: #3d4b45;
+  --mc-enamel-light: #4b5b53;
+  --mc-enamel-dark: #2c3833;
+  --mc-shine: #64766c;
+  --mc-shade: #1a221f;
+  --mc-bezel: #070908;
+
+  --accent-h: 40;
+  --accent-s: 92%;
+  --accent-l: 60%;
+
+  --color-red-rgb: 255, 111, 92;
+  --color-orange-rgb: 255, 158, 66;
+  --color-yellow-rgb: 250, 204, 84;
+  --color-green-rgb: 112, 214, 130;
+  --color-cyan-rgb: 110, 208, 214;
+  --color-blue-rgb: 122, 178, 236;
+  --color-purple-rgb: 190, 160, 232;
+  --color-pink-rgb: 240, 142, 182;
+}
+
+/* ---------- Mapping onto Obsidian variables ---------- */
+
+body {
+  --mc-label-font: "Futura", "Jost", "Century Gothic", "Helvetica Neue", Arial, sans-serif;
+  --mc-readout-font: "IBM 3270", "IBM Plex Mono", "Menlo", monospace;
+  --font-interface-theme: "Helvetica Neue", Helvetica, Arimo, Arial, sans-serif;
+  --font-text-theme: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-monospace-theme: var(--mc-readout-font);
+
+  --radius-s: 2px;
+  --radius-m: 3px;
+  --radius-l: 4px;
+  --radius-xl: 5px;
+  --tab-radius: 2px;
+  --tab-radius-active: 2px;
+  --tab-curve: 0px;
+  --tab-outline-width: 0px;
+
+  /* Lamp faces are lit from behind, so they look the same day and night */
+  --mc-lamp-amber: #ffbe3d;
+  --mc-lamp-green: #6fe08a;
+  --mc-lamp-text: #14120a;
+}
+
+.theme-light,
+.theme-dark {
+  --mc-raised: inset 1px 1px 0 var(--mc-shine), inset -1px -1px 0 var(--mc-shade);
+
+  --color-base-00: var(--mc-screen);
+  --color-base-05: var(--mc-screen);
+  --color-base-10: var(--mc-screen-alt);
+  --color-base-20: var(--mc-screen-alt);
+  --color-base-25: var(--mc-enamel-dark);
+  --color-base-30: var(--mc-enamel-dark);
+  --color-base-35: var(--mc-shade);
+  --color-base-40: var(--mc-shade);
+  --color-base-50: var(--mc-ink-faint);
+  --color-base-60: var(--mc-ink-muted);
+  --color-base-70: var(--mc-ink-muted);
+  --color-base-100: var(--mc-ink);
+
+  --color-red: rgb(var(--color-red-rgb));
+  --color-orange: rgb(var(--color-orange-rgb));
+  --color-yellow: rgb(var(--color-yellow-rgb));
+  --color-green: rgb(var(--color-green-rgb));
+  --color-cyan: rgb(var(--color-cyan-rgb));
+  --color-blue: rgb(var(--color-blue-rgb));
+  --color-purple: rgb(var(--color-purple-rgb));
+  --color-pink: rgb(var(--color-pink-rgb));
+
+  --background-primary: var(--mc-screen);
+  --background-primary-alt: var(--mc-screen-alt);
+  --background-secondary: var(--mc-screen-alt);
+  --background-secondary-alt: var(--mc-screen-alt);
+  --background-modifier-border: color-mix(in srgb, var(--mc-ink) 22%, transparent);
+  --background-modifier-border-hover: color-mix(in srgb, var(--mc-ink) 40%, transparent);
+  --background-modifier-border-focus: var(--interactive-accent);
+
+  --text-normal: var(--mc-ink);
+  --text-muted: var(--mc-ink-muted);
+  --text-faint: var(--mc-ink-faint);
+  --text-selection: var(--mc-select);
+  --text-highlight-bg: color-mix(in srgb, var(--mc-lamp-amber) 38%, transparent);
+  --link-color: var(--mc-link);
+  --link-color-hover: var(--text-accent);
+  --link-external-color: var(--mc-link);
+  --link-external-color-hover: var(--text-accent);
+
+  --h1-color: var(--mc-head);
+  --h2-color: var(--mc-head);
+  --h3-color: var(--text-accent);
+  --h4-color: var(--text-accent);
+  --inline-title-color: var(--mc-head);
+
+  --titlebar-background: var(--mc-enamel-dark);
+  --titlebar-background-focused: var(--mc-enamel-dark);
+  --titlebar-text-color: var(--mc-ink);
+  --tab-container-background: var(--mc-enamel);
+  --ribbon-background: var(--mc-enamel);
+  --divider-color: var(--mc-bezel);
+  --divider-width: 2px;
+  --status-bar-border-color: var(--mc-bezel);
+
+  --nav-item-background-hover: color-mix(in srgb, var(--mc-ink) 8%, transparent);
+  --nav-item-background-active: color-mix(in srgb, var(--mc-ink) 14%, transparent);
+  --nav-item-color-active: var(--mc-head);
+
+  --code-background: var(--mc-screen-alt);
+  --code-normal: var(--mc-ink);
+  --hr-color: var(--mc-ink-faint);
+  --blockquote-border-color: var(--mc-enamel);
+  --table-header-background: var(--mc-screen-alt);
+  --table-header-background-hover: var(--mc-screen-alt);
+
+  --graph-node: var(--mc-ink-muted);
+  --graph-node-focused: var(--text-accent);
+  --graph-node-tag: var(--color-green);
+  --graph-node-attachment: var(--color-cyan);
+  --graph-node-unresolved: var(--mc-ink-faint);
+}
+
+/* ---------- Console frame ---------- */
+
+body:not(.is-mobile) .workspace-tab-header-container {
+  background: var(--mc-enamel);
+  border-bottom: 2px solid var(--mc-bezel);
+  box-shadow: inset 0 1px 0 var(--mc-shine);
+}
+
+body:not(.is-mobile) .workspace-ribbon {
+  background: var(--mc-enamel);
+  box-shadow: var(--mc-raised);
+}
+
+body:not(.is-mobile) .workspace-ribbon.mod-left::before {
+  background: var(--mc-enamel);
+  border-bottom: 2px solid var(--mc-bezel);
+}
+
+body:not(.is-mobile) .workspace-tab-header-new-tab,
+body:not(.is-mobile) .workspace-tab-header-tab-list,
+body:not(.is-mobile) .workspace-tab-header-container > .sidebar-toggle-button,
+body:not(.is-mobile) .workspace-ribbon {
+  --icon-color: var(--mc-ink);
+  --icon-color-hover: var(--mc-head);
+  --icon-opacity: 1;
+}
+
+/* ---------- Tabs as illuminated pushbuttons ---------- */
+
+body:not(.is-mobile) .workspace-tab-header-container .workspace-tab-header {
+  height: calc(var(--header-height) - 12px);
+  align-self: center;
+  margin: 0 2px;
+  padding: 0;
+  background: var(--mc-enamel-dark);
+  border: 2px solid var(--mc-bezel);
+  border-radius: 3px;
+}
+
+body:not(.is-mobile) .workspace-tab-header-container .workspace-tab-header::before,
+body:not(.is-mobile) .workspace-tab-header-container .workspace-tab-header::after,
+body:not(.is-mobile) .workspace-tab-header .workspace-tab-header-inner::after {
+  display: none;
+}
+
+body:not(.is-mobile) .workspace .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner {
+  background: transparent;
+  border: 0;
+}
+
+body:not(.is-mobile) .workspace .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-title,
+body:not(.is-mobile) .workspace .workspace-tab-header-container .workspace-tab-header .workspace-tab-header-inner-icon {
+  color: var(--mc-ink);
+}
+
+body:not(.is-mobile) .workspace-tab-header-inner-title {
+  font-family: var(--mc-label-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+body:not(.is-mobile) .workspace-tab-header-container .workspace-tab-header.is-active {
+  background: radial-gradient(ellipse at center, #ffe3a0, var(--mc-lamp-amber) 75%);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--mc-lamp-amber) 55%, transparent);
+}
+
+body:not(.is-mobile) .workspace .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-title,
+body:not(.is-mobile) .workspace .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-icon,
+body:not(.is-mobile) .workspace .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
+  color: var(--mc-lamp-text);
+}
+
+/* ---------- Screens ---------- */
+
+/* Faint raster lines, dark mode only */
+.workspace-leaf-content[data-type="markdown"] .view-content {
+  background-image: repeating-linear-gradient(
+    to bottom, var(--mc-scan) 0 1px, transparent 1px 3px);
+}
+
+body:not(.is-mobile) .view-header {
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+body .workspace .view-header .view-header-title,
+body .workspace .view-header .view-header-breadcrumb {
+  font-family: var(--mc-label-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Sidebar names read like engraved console labels */
+.nav-folder-title-content,
+.tree-item-self .tree-item-inner-text {
+  letter-spacing: 0.02em;
+}
+
+.nav-folder-title-content {
+  font-family: var(--mc-label-font);
+  text-transform: uppercase;
+}
+
+/* The open file gets a lit indicator */
+.nav-file-title.is-active {
+  box-shadow: inset 3px 0 0 var(--mc-lamp-amber);
+}
+
+/* ---------- Document ---------- */
+
+.markdown-rendered h1,
+.markdown-rendered h2,
+.cm-header-1,
+.cm-header-2,
+.inline-title {
+  font-family: var(--mc-label-font);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.markdown-rendered h2 {
+  border-bottom: 1px solid var(--mc-ink-faint);
+  padding-bottom: 3px;
+}
+
+.theme-dark .markdown-rendered :is(h1, h2),
+.theme-dark :is(.cm-header-1, .cm-header-2, .inline-title) {
+  text-shadow: 0 0 6px rgba(160, 235, 225, 0.35);
+}
+
+.markdown-rendered pre {
+  border: 3px solid var(--mc-enamel);
+  box-shadow: 0 0 0 1px var(--mc-bezel);
+}
+
+.markdown-rendered th {
+  font-family: var(--mc-label-font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Check boxes as indicator lamps ---------- */
+
+body input[type="checkbox"] {
+  border: 2px solid var(--mc-shade);
+  border-radius: 2px;
+  background-color: var(--mc-screen-alt);
+}
+
+body input[type="checkbox"]:checked {
+  border-color: var(--mc-bezel);
+  background-color: var(--mc-lamp-green);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--mc-lamp-green) 65%, transparent);
+}
+
+body input[type="checkbox"]:checked::after {
+  background-color: var(--mc-lamp-text);
+}
+
+/* ---------- Callouts as annunciator panels ---------- */
+
+.callout {
+  padding: 0;
+  border: 3px solid var(--mc-enamel);
+  box-shadow: 0 0 0 1px var(--mc-bezel);
+  background: var(--mc-screen-alt);
+  mix-blend-mode: normal;
+}
+
+.callout > .callout-title {
+  align-items: center;
+  padding: 4px 10px;
+  border-bottom: 2px solid var(--mc-bezel);
+  /* lamp: the callout colour, washed with white so black text stays legible */
+  background: color-mix(in srgb, var(--callout-color) 45%, #fff6dc);
+  color: var(--mc-lamp-text);
+  font-family: var(--mc-label-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.callout > .callout-title :is(.callout-title-inner, .callout-icon, .callout-fold, .svg-icon) {
+  color: var(--mc-lamp-text);
+}
+
+.callout > .callout-content {
+  padding: 2px 14px;
+}
+
+/* ---------- Controls, dialogs, clock ---------- */
+
+body button:not(.clickable-icon),
+body .dropdown {
+  background-color: var(--mc-enamel);
+  box-shadow: var(--mc-raised), 0 0 0 1px var(--mc-bezel);
+  color: var(--mc-ink);
+}
+
+body button:not(.clickable-icon):active {
+  box-shadow: inset 1px 1px 3px var(--mc-bezel), 0 0 0 1px var(--mc-bezel);
+}
+
+body button.mod-cta {
+  background-color: var(--mc-lamp-amber);
+  color: var(--mc-lamp-text);
+}
+
+body button.mod-warning,
+body button.mod-destructive {
+  background-color: #ff8a70;
+  color: var(--mc-lamp-text);
+}
+
+.modal,
+.prompt,
+.menu,
+.suggestion-container {
+  border: 1px solid var(--mc-bezel);
+  box-shadow: 0 0 0 3px var(--mc-enamel), 0 0 0 4px var(--mc-bezel), 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Status bar as the mission clock */
+.status-bar {
+  --status-bar-background: #050706;
+  --status-bar-text-color: #ffbe3d;
+  --icon-color: #ffbe3d;
+  border: 2px solid var(--mc-enamel);
+  font-family: var(--mc-readout-font);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
