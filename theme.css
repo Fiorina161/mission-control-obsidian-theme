@@ -14,7 +14,7 @@
   --mc-ink-faint: #6f766f;
   --mc-head: #14332c;
   --mc-link: #14548a;
-  --mc-select: #f1d48a;
+  --mc-select: #f5b4a8;
   --mc-scan: transparent;
 
   --mc-enamel: #a9b7a9;
@@ -58,8 +58,8 @@
   --mc-shade: #1a221f;
   --mc-bezel: #070908;
 
-  --accent-h: 40;
-  --accent-s: 92%;
+  --accent-h: 7;
+  --accent-s: 100%;
   --accent-l: 60%;
 
   --color-red-rgb: 255, 111, 92;
@@ -91,7 +91,7 @@ body {
   --tab-outline-width: 0px;
 
   /* Lamp faces are lit from behind, so they look the same day and night */
-  --mc-lamp-amber: #ffbe3d;
+  --mc-lamp-red: #f8452e;
   --mc-lamp-green: #6fe08a;
   --mc-lamp-text: #14120a;
 }
@@ -134,7 +134,7 @@ body {
   --text-muted: var(--mc-ink-muted);
   --text-faint: var(--mc-ink-faint);
   --text-selection: var(--mc-select);
-  --text-highlight-bg: color-mix(in srgb, var(--mc-lamp-amber) 38%, transparent);
+  --text-highlight-bg: color-mix(in srgb, var(--mc-lamp-red) 38%, transparent);
   --link-color: var(--mc-link);
   --link-color-hover: var(--text-accent);
   --link-external-color: var(--mc-link);
@@ -235,8 +235,8 @@ body:not(.is-mobile) .workspace-tab-header-inner-title {
 }
 
 body:not(.is-mobile) .workspace-tab-header-container .workspace-tab-header.is-active {
-  background: radial-gradient(ellipse at center, #ffe3a0, var(--mc-lamp-amber) 75%);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--mc-lamp-amber) 55%, transparent);
+  background: radial-gradient(ellipse at center, #ff8a75, var(--mc-lamp-red) 75%);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--mc-lamp-red) 55%, transparent);
 }
 
 body:not(.is-mobile) .workspace .workspace-tab-header-container .workspace-tab-header.is-active .workspace-tab-header-inner-title,
@@ -277,7 +277,7 @@ body .workspace .view-header .view-header-breadcrumb {
 
 /* The open file gets a lit indicator */
 .nav-file-title.is-active {
-  box-shadow: inset 3px 0 0 var(--mc-lamp-amber);
+  box-shadow: inset 3px 0 0 var(--mc-lamp-red);
 }
 
 /* ---------- Document ---------- */
@@ -375,7 +375,7 @@ body button:not(.clickable-icon):active {
 }
 
 body button.mod-cta {
-  background-color: var(--mc-lamp-amber);
+  background-color: var(--mc-lamp-red);
   color: var(--mc-lamp-text);
 }
 
@@ -396,8 +396,8 @@ body button.mod-destructive {
 /* Status bar as the mission clock */
 .status-bar {
   --status-bar-background: #050706;
-  --status-bar-text-color: #ffbe3d;
-  --icon-color: #ffbe3d;
+  --status-bar-text-color: #f8452e;
+  --icon-color: #f8452e;
   border: 2px solid var(--mc-enamel);
   font-family: var(--mc-readout-font);
   letter-spacing: 0.08em;

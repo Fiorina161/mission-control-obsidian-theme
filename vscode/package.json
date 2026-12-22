@@ -1,0 +1,15 @@
+{
+  "name": "mission-control-theme",
+  "displayName": "Mission Control",
+  "description": "A theme inspired by the Houston control room of the Apollo era.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Themes"],
+  "contributes": {
+    "themes": [
+      { "label": "Mission Control Light", "uiTheme": "vs", "path": "./themes/mission-control-light-color-theme.json" },
+      { "label": "Mission Control Dark", "uiTheme": "vs-dark", "path": "./themes/mission-control-dark-color-theme.json" }
+    ]
+  }
+}
